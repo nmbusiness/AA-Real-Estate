@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ property.title }} | AA Real Estate{% endblock %}
+
+{% block content %}
+
+<section class="detail-page-section">
+    <div class="container">
+
+        <!-- BREADCRUMB -->
+        <div class="property-breadcrumb">
+            <a href="{{ url_for('main.home') }}">Home</a>
+            <span>/</span>
+            <a href="{{ url_for('main.properties') }}">Properties</a>
+            <span>/</span>
+            <span>{{ property.title }}</span>
+        </div>
+
+        <!-- PROPERTY HEADER -->
+        <div class="detail-header">
+
+            <div>
+                <span class="detail-property-type">
+                    {{ property.type }} · For {{ property.purpose }}
+                </span>
+
+                <h1>{{ property.title }}</h1>
+
+                <p class="detail-location">
+                    <i class="bi bi-geo-alt"></i>
+                    {{ property.location }}
+                </p>
+            </div>
+
+            <div class="detail-price">
+                <strong>
+                    {{ "{:,.0f}".format(property.price) }} RWF
+                </strong>
+
+                {% if property.purpose == "Rent" %}
+                    <span>Per Month</span>
+                {% else %}
+                    <span>Sale Price</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- PROPERTY IMAGE -->
+        <div class="detail-image-wrapper">
+            <img
+                src="{{ property.image }}"
+                alt="{{ property.title }}"
+                class="detail-main-image"
+            >
+        </div>
+
+        <!-- PROPERTY CONTENT -->
+        <div class="detail-content-grid">
+
+            <div class="detail-main-content">
+
+                <div class="detail-information-card">
+
+                    <h2>Property Overview</h2>
+
+                    <p class="detail-description">
+                        {{ property.description }}
+                    </p>
+
+                </div>
+
+                <div class="detail-information-card">
+
+                    <h2>Property Features</h2>
+
+                    <div class="detail-features-grid">
+
+                        <div class="detail-feature">
+                            <i class="bi bi-house"></i>
+                            <div>
+                                <strong>Property Type</strong>
+                                <span>{{ property.type }}</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-feature">
+                            <i class="bi bi-tag"></i>
+                            <div>
+                                <strong>Purpose</strong>
+                                <span>For {{ property.purpose }}</span>
+                            </div>
+                        </div>
+
+                        {% if property.bedrooms > 0 %}
+                            <div class="detail-feature">
+                                <i class="bi bi-door-closed"></i>
+                                <div>
+                                    <strong>Bedrooms</strong>
+                                    <span>{{ property.bedrooms }}</span>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        {% if property.bathrooms > 0 %}
+                            <div class="detail-feature">
+                                <i class="bi bi-droplet"></i>
+                                <div>
+                                    <strong>Bathrooms</strong>
+                                    <span>{{ property.bathrooms }}</span>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        <div class="detail-feature">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <strong>Location</strong>
+                                <span>{{ property.location }}</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INQUIRY SIDEBAR -->
+            <aside class="detail-inquiry-card">
+
+                <span class="inquiry-label">INTERESTED IN THIS PROPERTY?</span>
+
+                <h3>Make an Inquiry</h3>
+
+                <p>
+                    Contact AA Real Estate to ask questions or arrange
+                    a viewing of this property.
+                </p>
+
+                <a
+                    href="{{ url_for('main.contact', property=property.title) }}"
+                    class="detail-contact-button">
+                    Contact Us
+                </a>
+
+                <a
+                    href="{{ url_for('main.properties') }}"
+                    class="detail-back-button">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Properties
+                </a>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,192 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Contact Us | AA Real Estate
+{% endblock %}
+
+{% block content %}
+
+<section class="inner-hero">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+            WE ARE HERE TO HELP
+        </span>
+
+        <h1>Contact AA Real Estate</h1>
+
+        <p>
+            Have questions about a property?
+            Let's talk.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="contact-section">
+
+    <div class="container">
+
+        <div class="row g-5">
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="col-lg-5">
+
+                <span class="section-label">
+                    GET IN TOUCH
+                </span>
+
+                <h2>Let's Find Your Perfect Property</h2>
+
+                <p>
+                    Contact our team for property information,
+                    sales, rentals and general inquiries.
+                </p>
+
+
+                <div class="contact-info-card">
+
+                    <h5>Our Location</h5>
+
+                    <p>Kigali, Rwanda</p>
+
+                </div>
+
+
+                <div class="contact-info-card">
+
+                    <h5>Our Company</h5>
+
+                    <p>AA Real Estate</p>
+
+                </div>
+
+
+                <div class="contact-info-card">
+
+                    <h5>Property Assistance</h5>
+
+                    <p>
+                        Contact us to discuss your
+                        property requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM PLACEHOLDER -->
+
+            <div class="col-lg-7">
+
+                <div class="contact-form-card">
+
+                    <h3>Send Us an Inquiry</h3>
+
+                    <p>
+                        Our online inquiry system will be
+                        connected to the database in a later lesson.
+                    </p>
+
+                    <form action="#" method="POST"
+                          onsubmit="return false;">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   placeholder="Enter your full name"
+                                   disabled>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   placeholder="Enter your email"
+                                   disabled>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Subject
+                            </label>
+
+                            <select class="form-select" disabled>
+
+                                <option>
+                                    Select inquiry type
+                                </option>
+
+                                <option>
+                                    Property Purchase
+                                </option>
+
+                                <option>
+                                    Property Rental
+                                </option>
+
+                                <option>
+                                    General Inquiry
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Message
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                rows="5"
+                                placeholder="Write your message"
+                                disabled></textarea>
+
+                        </div>
+
+
+                        <button type="button"
+                                class="btn btn-gold w-100"
+                                disabled>
+
+                            Inquiry System Coming Soon
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

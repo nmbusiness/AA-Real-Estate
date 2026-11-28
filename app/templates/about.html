@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+About Us | AA Real Estate
+{% endblock %}
+
+{% block content %}
+
+<section class="inner-hero">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+            GET TO KNOW US
+        </span>
+
+        <h1>About AA Real Estate</h1>
+
+        <p>
+            Helping you discover the right property
+            and build a better future.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="about-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000"
+                    class="img-fluid about-image"
+                    alt="Modern residential property">
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <span class="section-label">
+                    WHO WE ARE
+                </span>
+
+                <h2>
+                    Your Trusted Real Estate Partner
+                </h2>
+
+                <p>
+                    AA Real Estate is a property-focused platform
+                    designed to connect property seekers with
+                    property opportunities across Rwanda.
+                </p>
+
+                <p>
+                    We aim to make discovering properties
+                    for sale and rent easier through a
+                    professional, accessible and reliable
+                    online experience.
+                </p>
+
+                <a href="{{ url_for('main.contact') }}"
+                   class="btn btn-gold mt-3">
+
+                    Contact Our Team
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="values-section">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+            WHAT GUIDES US
+        </span>
+
+        <h2>Our Core Values</h2>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+
+                <div class="value-card">
+
+                    <h4>Trust</h4>
+
+                    <p>
+                        Building confidence through
+                        transparent property information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="value-card">
+
+                    <h4>Professionalism</h4>
+
+                    <p>
+                        Delivering a quality and
+                        customer-focused experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="value-card">
+
+                    <h4>Innovation</h4>
+
+                    <p>
+                        Using technology to simplify
+                        property discovery.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

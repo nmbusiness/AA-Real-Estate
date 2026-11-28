@@ -1,0 +1,206 @@
+
+{% extends "base.html" %}
+
+{% block title %}Properties | AA Real Estate{% endblock %}
+
+{% block content %}
+
+<section class="listing-hero">
+    <div class="container">
+        <span class="listing-eyebrow">AA REAL ESTATE</span>
+        <h1>Explore Our Properties</h1>
+        <p>Discover houses, apartments, commercial spaces and land in Kigali.</p>
+    </div>
+</section>
+
+<section class="listing-page-section">
+    <div class="container">
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="listing-filter-card">
+            <h3>Find Your Property</h3>
+
+            <form method="GET" action="{{ url_for('main.properties') }}"
+                  class="listing-filter-form">
+
+                <div class="filter-field">
+                    <label for="search">Keyword</label>
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        placeholder="Property name or location"
+                        value="{{ search }}"
+                    >
+                </div>
+
+                <div class="filter-field">
+                    <label for="purpose">Purpose</label>
+                    <select id="purpose" name="purpose">
+                        <option value="">All purposes</option>
+                        <option value="Sale" {% if purpose == "Sale" %}selected{% endif %}>
+                            For Sale
+                        </option>
+                        <option value="Rent" {% if purpose == "Rent" %}selected{% endif %}>
+                            For Rent
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="property_type">Property Type</label>
+                    <select id="property_type" name="property_type">
+                        <option value="">All types</option>
+                        {% for item in ["House", "Apartment", "Commercial", "Land"] %}
+                            <option value="{{ item }}"
+                                {% if property_type == item %}selected{% endif %}>
+                                {{ item }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="e.g. Nyarutarama"
+                        value="{{ location }}"
+                    >
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="listing-search-button">
+                        Search Properties
+                    </button>
+
+                    <a href="{{ url_for('main.properties') }}"
+                       class="listing-reset-button">
+                        Clear
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- RESULTS HEADER -->
+        <div class="listing-results-heading">
+            <div>
+                <h2>Available Listings</h2>
+                <p>Browse properties that match your search.</p>
+            </div>
+
+            <span class="listing-count">
+                {{ properties|length }} Properties
+            </span>
+        </div>
+
+        <!-- PROPERTY GRID -->
+        {% if properties %}
+
+            <div class="listing-property-grid">
+
+                {% for property in properties %}
+
+                    <article class="listing-property-card">
+
+                        <div class="listing-image-wrapper">
+
+                            <img
+                                src="{{ property.image }}"
+                                alt="{{ property.title }}"
+                                class="listing-property-image"
+                                loading="lazy"
+                            >
+
+                            <span class="listing-purpose
+                                {% if property.purpose == 'Sale' %}
+                                    listing-sale
+                                {% else %}
+                                    listing-rent
+                                {% endif %}">
+                                For {{ property.purpose }}
+                            </span>
+
+                        </div>
+
+                        <div class="listing-card-content">
+
+                            <span class="listing-type">
+                                {{ property.type }}
+                            </span>
+
+                            <h3>{{ property.title }}</h3>
+
+                            <p class="listing-location">
+                                <i class="bi bi-geo-alt"></i>
+                                {{ property.location }}
+                            </p>
+
+                            <div class="listing-features">
+
+                                {% if property.bedrooms > 0 %}
+                                    <span>
+                                        <i class="bi bi-door-closed"></i>
+                                        {{ property.bedrooms }} Bedrooms
+                                    </span>
+                                {% endif %}
+
+                                {% if property.bathrooms > 0 %}
+                                    <span>
+                                        <i class="bi bi-droplet"></i>
+                                        {{ property.bathrooms }} Bathrooms
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="listing-card-footer">
+
+                                <div class="listing-price">
+                                    <strong>
+                                        {{ "{:,.0f}".format(property.price) }} RWF
+                                    </strong>
+
+                                    {% if property.purpose == "Rent" %}
+                                        <small>/ month</small>
+                                    {% endif %}
+                                </div>
+
+                                <a
+                                    href="{{ url_for('main.property_detail', property_id=property.id) }}"
+                                    class="listing-details-button">
+                                    View Details
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="listing-empty-state">
+                <i class="bi bi-house-x"></i>
+                <h3>No Properties Found</h3>
+                <p>Try changing your search filters to find a property.</p>
+
+                <a href="{{ url_for('main.properties') }}"
+                   class="listing-search-button">
+                    View All Properties
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,617 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+AA Real Estate | Find Your Dream Property in Rwanda
+{% endblock %}
+
+{% block content %}
+
+<!-- =================================
+     HERO SECTION
+================================== -->
+
+<section class="home-hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                YOUR PROPERTY JOURNEY STARTS HERE
+            </span>
+
+            <h1>
+                Find Your Place.
+                <br>
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p>
+                Discover exceptional houses, apartments,
+                commercial properties and land across Rwanda.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#featured-properties"
+                   class="btn btn-gold btn-lg">
+                    Explore Properties
+                </a>
+
+                <a href="{{ url_for('main.contact') }}"
+                   class="btn btn-outline-light btn-lg">
+                    Contact Our Team
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     PROPERTY SEARCH SECTION
+================================== -->
+
+<section class="property-search-section">
+
+    <div class="container">
+
+        <div class="search-box">
+
+            <div class="search-heading">
+
+                <h3>Find Your Perfect Property</h3>
+
+                <p>
+                    Search properties by location,
+                    category and purpose.
+                </p>
+
+            </div>
+
+
+            <form action="{{ url_for('main.home') }}"
+                  method="GET">
+
+                <div class="row g-3">
+
+                    <!-- KEYWORD -->
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label class="form-label">
+                            Keyword
+                        </label>
+
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            placeholder="Property name..."
+                            value="{{ search }}">
+
+                    </div>
+
+
+                    <!-- PURPOSE -->
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label class="form-label">
+                            Purpose
+                        </label>
+
+                        <select name="purpose"
+                                class="form-select">
+
+                            <option value="">
+                                All Purposes
+                            </option>
+
+                            <option value="Sale"
+                                {% if purpose == "Sale" %}selected{% endif %}>
+                                For Sale
+                            </option>
+
+                            <option value="Rent"
+                                {% if purpose == "Rent" %}selected{% endif %}>
+                                For Rent
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PROPERTY TYPE -->
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label class="form-label">
+                            Property Type
+                        </label>
+
+                        <select name="property_type"
+                                class="form-select">
+
+                            <option value="">
+                                All Types
+                            </option>
+
+                            <option value="House"
+                                {% if property_type == "House" %}selected{% endif %}>
+                                House
+                            </option>
+
+                            <option value="Apartment"
+                                {% if property_type == "Apartment" %}selected{% endif %}>
+                                Apartment
+                            </option>
+
+                            <option value="Commercial"
+                                {% if property_type == "Commercial" %}selected{% endif %}>
+                                Commercial
+                            </option>
+
+                            <option value="Land"
+                                {% if property_type == "Land" %}selected{% endif %}>
+                                Land
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- LOCATION -->
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label class="form-label">
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            name="location"
+                            class="form-control"
+                            placeholder="e.g. Kigali"
+                            value="{{ location }}">
+
+                    </div>
+
+
+                    <!-- SEARCH BUTTON -->
+
+                    <div class="col-12">
+
+                        <button type="submit"
+                                class="btn btn-gold search-button">
+
+                            Search Properties
+
+                        </button>
+
+                        <a href="{{ url_for('main.home') }}"
+                           class="btn btn-outline-secondary ms-2">
+
+                            Clear Filters
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     PROPERTY CATEGORIES
+================================== -->
+
+<section class="categories-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-label">
+                EXPLORE PROPERTY TYPES
+            </span>
+
+            <h2>Find What You Are Looking For</h2>
+
+            <p>
+                Explore property opportunities that
+                match your lifestyle and investment goals.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-3">
+
+                <a href="{{ url_for('main.home', property_type='House') }}"
+                   class="category-card-home">
+
+                    <div class="category-icon">⌂</div>
+
+                    <h4>Houses</h4>
+
+                    <p>
+                        Family homes and luxury residences.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <a href="{{ url_for('main.home', property_type='Apartment') }}"
+                   class="category-card-home">
+
+                    <div class="category-icon">▤</div>
+
+                    <h4>Apartments</h4>
+
+                    <p>
+                        Modern apartments for rent or sale.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <a href="{{ url_for('main.home', property_type='Commercial') }}"
+                   class="category-card-home">
+
+                    <div class="category-icon">▥</div>
+
+                    <h4>Commercial</h4>
+
+                    <p>
+                        Offices, shops and business spaces.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <a href="{{ url_for('main.home', property_type='Land') }}"
+                   class="category-card-home">
+
+                    <div class="category-icon">◇</div>
+
+                    <h4>Land & Plots</h4>
+
+                    <p>
+                        Discover land investment opportunities.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     FEATURED PROPERTIES
+================================== -->
+
+<section class="featured-section"
+         id="featured-properties">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                PROPERTY COLLECTION
+            </span>
+
+            <h2>
+                {% if search or purpose or property_type or location %}
+                    Search Results
+                {% else %}
+                    Featured Properties
+                {% endif %}
+            </h2>
+
+            <p>
+                Explore property opportunities
+                available on our platform.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mt-3">
+
+            {% for property in properties %}
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="property-card">
+
+                        <div class="property-image-wrapper">
+
+                            <img
+                                src="{{ property.image }}"
+                                alt="{{ property.title }}"
+                                class="property-image"
+                                loading="lazy">
+
+                            <span class="property-status
+                                {% if property.purpose == 'Sale' %}
+                                    status-sale
+                                {% else %}
+                                    status-rent
+                                {% endif %}">
+
+                                For {{ property.purpose }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-card-body">
+
+                            <span class="property-type">
+                                {{ property.type }}
+                            </span>
+
+                            <h4>
+                                {{ property.title }}
+                            </h4>
+
+                            <p class="property-location">
+                                <span>⌖</span>
+                                {{ property.location }}
+                            </p>
+
+
+                            <div class="property-features">
+
+                                {% if property.bedrooms > 0 %}
+
+                                    <span>
+                                        {{ property.bedrooms }} Bedrooms
+                                    </span>
+
+                                {% endif %}
+
+                                {% if property.bathrooms > 0 %}
+
+                                    <span>
+                                        {{ property.bathrooms }} Bathrooms
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="property-card-footer">
+
+                                <div>
+
+                                    <small>Price</small>
+
+                                    <h5>
+                                        {{ "{:,.0f}".format(property.price) }}
+                                        RWF
+
+                                        {% if property.purpose == "Rent" %}
+                                            <small>/month</small>
+                                        {% endif %}
+
+                                    </h5>
+
+                                </div>
+
+                               
+<a href="{{ url_for('main.property_detail', property_id=property.id) }}"
+   class="property-view-button">
+
+    View Details
+
+</a>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="col-12">
+
+                    <div class="no-properties">
+
+                        <h4>No Matching Properties Found</h4>
+
+                        <p>
+                            Try changing your search criteria
+                            or clearing the filters.
+                        </p>
+
+                        <a href="{{ url_for('main.home') }}"
+                           class="btn btn-gold">
+
+                            View All Properties
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     WHY CHOOSE US
+================================== -->
+
+<section class="why-us-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-label">
+                THE AA REAL ESTATE DIFFERENCE
+            </span>
+
+            <h2>Why Choose AA Real Estate?</h2>
+
+            <p>
+                We make property discovery easier
+                through a professional experience.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">✓</div>
+
+                    <h4>Property Opportunities</h4>
+
+                    <p>
+                        Discover different property
+                        categories in one place.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">◇</div>
+
+                    <h4>Simple Property Search</h4>
+
+                    <p>
+                        Find properties using location,
+                        category and purpose filters.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">★</div>
+
+                    <h4>Customer-Focused Service</h4>
+
+                    <p>
+                        We aim to make your property
+                        discovery experience easier.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     CALL TO ACTION
+================================== -->
+
+<section class="home-cta">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+            YOUR NEXT CHAPTER STARTS HERE
+        </span>
+
+        <h2>
+            Ready to Discover Your
+            Perfect Property?
+        </h2>
+
+        <p>
+            Let AA Real Estate help you find
+            the right property opportunity.
+        </p>
+
+        <a href="{{ url_for('main.contact') }}"
+           class="btn btn-gold btn-lg">
+
+            Contact Our Team
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
